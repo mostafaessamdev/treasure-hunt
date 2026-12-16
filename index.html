@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b4d2e">
+<title>The Treasure Hunt</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f79a1f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'%3E%3Ccircle cx='24' cy='32' r='11'/%3E%3Cpath d='M35 32h22M50 32v9M44 32v7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SUNSET / ISLAND SCENE (intro + treasure) ============ -->
+<div class="scene" id="scene-sunset" aria-hidden="true">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#241544"/>
+        <stop offset="28%" stop-color="#5b2570"/>
+        <stop offset="55%" stop-color="#b83f52"/>
+        <stop offset="76%" stop-color="#ef7a3d"/>
+        <stop offset="100%" stop-color="#ffc061"/>
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1b4f86"/>
+        <stop offset="100%" stop-color="#0e2f57"/>
+      </linearGradient>
+      <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f6d9a8"/>
+        <stop offset="100%" stop-color="#e0b578"/>
+      </linearGradient>
+      <linearGradient id="chestwood" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#a86b34"/>
+        <stop offset="100%" stop-color="#7a4a22"/>
+      </linearGradient>
+      <radialGradient id="sunglow"><stop offset="0%" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="100%" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+      <radialGradient id="goldglow"><stop offset="0%" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="100%" stop-color="#ffc93c" stop-opacity="0"/></radialGradient>
+    </defs>
+
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <g id="stars" fill="#fff"></g>
+    <circle cx="800" cy="560" r="330" fill="url(#sunglow)"/>
+    <circle cx="800" cy="560" r="92" fill="#ffe07a"/>
+    <rect y="560" width="1600" height="340" fill="url(#sea)"/>
+    <g stroke="#2a6aa8" stroke-linecap="round" opacity=".55">
+      <path d="M0 600h1600M0 640h1600M0 690h1600M0 750h1600M0 820h1600" stroke-width="6"/>
+    </g>
+    <g fill="#ffd98a" opacity=".55">
+      <rect x="770" y="580" width="60" height="8" rx="4"/><rect x="782" y="606" width="36" height="8" rx="4"/>
+      <rect x="760" y="634" width="80" height="8" rx="4"/><rect x="776" y="668" width="48" height="8" rx="4"/>
+      <rect x="754" y="706" width="92" height="8" rx="4"/><rect x="780" y="752" width="40" height="8" rx="4"/>
+    </g>
+
+    <!-- sailboat -->
+    <g transform="translate(470 470)">
+      <path d="M0 150c0-10 8-16 18-16h84c10 0 18 6 18 16z" fill="#101d33"/>
+      <rect x="55" y="-120" width="6" height="256" fill="#101d33"/>
+      <path d="M61 -110L61 118L-8 118z" fill="#16233d"/>
+      <path d="M61 -95L61 118L138 118z" fill="#1c2b47"/>
+      <g fill="#ffd98a" opacity=".35">
+        <rect x="10" y="176" width="26" height="6" rx="3"/><rect x="48" y="196" width="40" height="6" rx="3"/>
+        <rect x="20" y="218" width="20" height="6" rx="3"/><rect x="60" y="240" width="34" height="6" rx="3"/>
+      </g>
+    </g>
+
+    <!-- island -->
+    <ellipse cx="1090" cy="742" rx="360" ry="96" fill="url(#sand)"/>
+    <ellipse cx="1090" cy="756" rx="330" ry="74" fill="#efc98d" opacity=".55"/>
+
+    <!-- palm -->
+    <g transform="translate(1230 700)">
+      <path d="M-8 0c10-70 26-140 58-196l22 8C46-132 32-64 24 4z" fill="#6b4a2f"/>
+      <g fill="#2f8f4e">
+        <path d="M64-196c-46-26-96-18-124 14 40-6 76 0 108 18z"/>
+        <path d="M70-198c6-48 42-80 92-84-30 22-50 48-62 84z"/>
+        <path d="M64-200c-30-40-76-52-120-40 36 10 64 30 84 56z"/>
+        <path d="M72-196c42-24 90-20 122 8-40-2-76 8-104 28z"/>
+        <path d="M66-198c-10-44-2-88 26-120-6 40 0 78 16 108z"/>
+      </g>
+      <g fill="#3fae6a" opacity=".85">
+        <path d="M64-192c-28-14-58-10-76 8 24-2 46 2 66 12z"/>
+        <path d="M70-194c4-26 24-44 52-48-18 14-30 30-38 50z"/>
+      </g>
+      <g fill="#8a5a35"><ellipse cx="30" cy="6" rx="46" ry="10" opacity=".5"/></g>
+    </g>
+
+    <!-- chest -->
+    <g id="chest" transform="translate(1010 640)">
+      <ellipse cx="80" cy="118" rx="104" ry="18" fill="#b8894f" opacity=".45"/>
+      <g id="chest-lid">
+        <path d="M-2 44C-2 12 34-8 80-8s82 20 82 52v6H-2z" fill="url(#chestwood)" stroke="#5d3a1a" stroke-width="5"/>
+        <path d="M-2 30C-2 8 34-8 80-8s82 16 82 38" fill="none" stroke="#c98b45" stroke-width="7"/>
+        <rect x="62" y="-8" width="36" height="58" fill="#c98b45" opacity=".9"/>
+      </g>
+      <rect x="-2" y="44" width="164" height="66" rx="6" fill="url(#chestwood)" stroke="#5d3a1a" stroke-width="5"/>
+      <rect x="62" y="44" width="36" height="66" fill="#c98b45"/>
+      <rect x="66" y="60" width="28" height="30" rx="6" fill="#ffc93c" stroke="#c98f14" stroke-width="4"/>
+      <circle cx="80" cy="74" r="5" fill="#7a4a22"/>
+      <g id="chest-glow" opacity="0"><circle cx="80" cy="40" r="150" fill="url(#goldglow)"/></g>
+      <g id="chest-treasure" opacity="0">
+        <circle cx="40" cy="40" r="16" fill="#ffd166"/><circle cx="80" cy="28" r="20" fill="#ffc93c"/>
+        <circle cx="120" cy="42" r="15" fill="#ffd166"/><circle cx="62" cy="52" r="12" fill="#ffe9a8"/>
+        <circle cx="100" cy="54" r="12" fill="#ffe9a8"/>
+      </g>
+    </g>
+    <g id="xmark" stroke="#d63b3b" stroke-width="16" stroke-linecap="round" opacity=".95">
+      <path d="M966 764l54 54M1020 764l-54 54"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ JUNGLE SCENE (rooms) ============ -->
+<div class="scene" id="scene-jungle" aria-hidden="true">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="jungle" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#17462a"/><stop offset="60%" stop-color="#1d5531"/><stop offset="100%" stop-color="#2a6b3c"/>
+      </linearGradient>
+      <linearGradient id="doorwood" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#7a4a22"/><stop offset="50%" stop-color="#9a5f2c"/><stop offset="100%" stop-color="#6d3f1c"/>
+      </linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#jungle)"/>
+
+    <!-- trunks -->
+    <g fill="#3a2a1c" opacity=".9">
+      <rect x="120" y="0" width="70" height="900"/><rect x="430" y="0" width="54" height="900"/>
+      <rect x="1120" y="0" width="60" height="900"/><rect x="1420" y="0" width="72" height="900"/>
+    </g>
+    <g fill="#4d3826" opacity=".6">
+      <rect x="134" y="0" width="12" height="900"/><rect x="446" y="0" width="10" height="900"/>
+      <rect x="1134" y="0" width="10" height="900"/><rect x="1436" y="0" width="12" height="900"/>
+    </g>
+
+    <!-- back leaves -->
+    <g fill="#1f5e36" opacity=".85">
+      <ellipse cx="300" cy="120" rx="180" ry="70" transform="rotate(-24 300 120)"/>
+      <ellipse cx="700" cy="70" rx="200" ry="66" transform="rotate(12 700 70)"/>
+      <ellipse cx="1200" cy="110" rx="190" ry="70" transform="rotate(-8 1200 110)"/>
+    </g>
+
+    <!-- grass -->
+    <g fill="#2f7d43">
+      <path d="M0 860c60-40 110-30 160 0 50-34 110-34 160 0 60-40 120-30 170 0 50-30 110-30 160 0 60-40 120-30 170 0 50-34 110-34 160 0 60-40 110-30 160 0 50-30 110-30 160 0v40H0z"/>
+    </g>
+
+    <!-- door -->
+    <g id="door" transform="translate(1000 250)">
+      <path d="M-40 610V190a240 240 0 0 1 480 0v420z" fill="#8d959b"/>
+      <path d="M-16 610V196a216 216 0 0 1 432 0v414z" fill="#6f767b"/>
+      <path d="M20 610V210a180 180 0 0 1 360 0v400z" fill="url(#doorwood)" stroke="#5d3a1a" stroke-width="8"/>
+      <g stroke="#7a4a22" stroke-width="6" opacity=".8">
+        <path d="M100 610V225M180 610V205M260 610V205M340 610V225"/>
+      </g>
+      <g fill="#5d3a1a" opacity=".55">
+        <rect x="20" y="330" width="360" height="16" rx="6"/>
+        <rect x="20" y="470" width="360" height="16" rx="6"/>
+      </g>
+      <g id="lock" transform="translate(200 400)">
+        <path id="lock-shackle" d="M-34 4v-26a34 34 0 0 1 68 0v26" fill="none" stroke="#e0a800" stroke-width="18" stroke-linecap="round"/>
+        <rect x="-52" y="0" width="104" height="86" rx="16" fill="#ffc93c" stroke="#c98f14" stroke-width="6"/>
+        <circle cx="0" cy="34" r="10" fill="#7a4a22"/><rect x="-5" y="40" width="10" height="22" rx="5" fill="#7a4a22"/>
+      </g>
+    </g>
+
+    <!-- front leaves framing -->
+    <g fill="#3fae6a">
+      <path d="M-40 40c120-10 210 40 250 130-110 10-200-40-250-130z"/>
+      <path d="M-60 300c110-30 200 0 250 70-100 40-200 20-250-70z"/>
+      <path d="M1640 30c-130-6-220 50-256 146 118 6 208-50 256-146z"/>
+      <path d="M1640 320c-120-26-210 8-258 84 108 36 208 12 258-84z"/>
+    </g>
+    <g fill="#57c785" opacity=".9">
+      <path d="M20 90c90 0 160 40 196 106-86 0-156-40-196-106z"/>
+      <path d="M1600 84c-96 2-166 44-198 112 88-2 160-44 198-112z"/>
+    </g>
+    <g fill="#ffe07a" class="fireflies">
+      <circle cx="520" cy="420" r="5"/><circle cx="600" cy="560" r="4"/><circle cx="880" cy="360" r="5"/>
+      <circle cx="960" cy="640" r="4"/><circle cx="380" cy="650" r="4"/><circle cx="760" cy="700" r="5"/>
+      <circle cx="1300" cy="300" r="4"/><circle cx="180" cy="480" r="5"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ UI ============ -->
+<main id="ui">
+
+  <!-- INTRO -->
+  <section class="view view-intro active" id="view-intro">
+    <h1 class="title">The Treasure Hunt</h1>
+    <p class="subtitle">Solve 3 riddles , Find 3 keys.<br>Open the treasure chest!</p>
+    <button class="btn btn-start" id="start-btn">START</button>
+  </section>
+
+  <!-- ROOM -->
+  <section class="view view-room" id="view-room">
+    <header class="room-head">
+      <div>
+        <h2 class="room-title" id="room-title">Room 1 : The Jungle gate</h2>
+        <p class="room-keys" id="room-keys">find key 1 of 3</p>
+      </div>
+      <div class="keybar" id="keybar" aria-label="keys collected">
+        <span class="key" data-i="0"></span><span class="key" data-i="1"></span><span class="key" data-i="2"></span>
+      </div>
+    </header>
+    <div class="riddle-block">
+      <p class="riddle-label">Riddle</p>
+      <p class="riddle" id="riddle-text"></p>
+      <div class="answers" id="answers"></div>
+      <p class="nudge" id="nudge" role="status">Try again!</p>
+    </div>
+  </section>
+
+  <!-- TREASURE -->
+  <section class="view view-treasure" id="view-treasure">
+    <h1 class="title small">You did it!</h1>
+    <p class="subtitle">You found all 3 keys and opened the treasure chest.</p>
+    <button class="btn btn-start" id="again-btn">TRY AGAIN</button>
+  </section>
+
+</main>
+
+<div class="keys-flying" id="flying" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="game.js"></script>
+</body>
+</html>
